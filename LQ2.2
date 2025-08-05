@@ -1,0 +1,45 @@
+let user_password = prompt("Enter your password:");
+let user_name = prompt("Enter your username:");
+let password = "your_actual_password"; // Replace with the actual password
+
+if (user_password === password) {
+    alert(`Welcome ${user_name}`);
+} else {
+    alert("Maybe Username or Password is Invalid or Does not Match");
+}
+let choice;
+let quantity;
+let price;
+
+do {
+    console.log("List of Choices:");
+    console.log("A. Pepsi Cola - Php 30.00");
+    console.log("B. Coca Cola - Php 35.00");
+    console.log("C. Apple (per kg) - Php 100.00");
+    console.log("D. Orange (per kg) - Php 120.00");
+    console.log("E. Hotdogs (per kg) - Php 180.00");
+    choice = prompt("Enter your choice (A-E):").toUpperCase();
+} while (!/[A-E]/.test(choice));
+
+quantity = parseInt(prompt("Enter quantity:"));
+
+switch (choice) {
+    case "A":
+        price = 30.00;
+        break;
+    case "B":
+        price = 35.00;
+        break;
+    case "C":
+        price = 100.00;
+        break;
+    case "D":
+        price = 120.00;
+        break;
+    case "E":
+        price = 180.00;
+        break;
+}
+
+let total = price * quantity;
+console.log(`Total cost: Php ${total.toFixed(2)}`);
